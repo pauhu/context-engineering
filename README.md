@@ -15,6 +15,20 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 [METHOD.md](METHOD.md) is a step-by-step method you can run with your own tools, with checkable acceptance criteria and what each check does and does not prove.
 
+## Utensils
+
+Empty templates and checks for the files the method names. Every check exits 0 on pass and 1 on fail with one reason line.
+
+- `question-types.md`: question types, required facts and the not-found wording per type.
+- `sources.tsv`: every source with id, owner, licence, version date and retrieval time.
+- `evals/`: fixed question set results with rule and budget versions (`evals/TEMPLATE.md`).
+- `spot-checks/`: a person's sampled claim checks with sample size (`spot-checks/TEMPLATE.md`).
+- `checks/check-question-types.sh`: fails a question type with no required fact or a blank not-found answer.
+- `checks/check-sources.sh`: fails a source row with any of its five fields blank.
+- `checks/check-evals.sh`: fails a result with no versions or no not-found case.
+- `checks/check-spot-checks.sh`: fails a spot check with no checker or no whole-number sample size.
+- `.github/workflows/checks.yml`: runs every script in `checks/` on push.
+
 ## The Pauhu Menu
 
 This repository is one item on [the Pauhu Menu](https://github.com/pauhu), which lists every Pauhu repository and the developer key terms in one place.
